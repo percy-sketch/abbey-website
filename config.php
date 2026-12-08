@@ -29,8 +29,8 @@ return [
     ],
 
     // Seasonal pop-up on the homepage. Each entry shows from 'start' through 'end'
-    // (Eastern time, both days included), then disappears on its own. Visitors who
-    // close it don't see it again. To add Easter etc., add another entry with a new
+    // (Eastern time, both days included), then disappears on its own. It appears on
+    // every visit to the homepage. To add Easter etc., add another entry with a new
     // 'id'; only the first one in season is shown.
     'seasonalPopups' => [
         [

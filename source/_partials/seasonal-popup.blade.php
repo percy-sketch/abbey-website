@@ -26,15 +26,8 @@
     var d = document.querySelector('[data-seasonal-popup]');
     if (!d || typeof d.showModal !== 'function') return;
     var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
-    var key = 'abbey-popup-' + d.dataset.id;
-    var seen = false;
-    try { seen = localStorage.getItem(key) === 'closed'; } catch (e) {}
-    if (seen || today < d.dataset.start || today > d.dataset.end) { d.remove(); return; }
-    var remember = function () { try { localStorage.setItem(key, 'closed'); } catch (e) {} };
-    d.addEventListener('close', remember);
+    if (today < d.dataset.start || today > d.dataset.end) { d.remove(); return; }
     d.querySelector('[data-seasonal-close]').addEventListener('click', function () { d.close(); });
-    var go = d.querySelector('[data-seasonal-go]');
-    if (go) go.addEventListener('click', remember);
     d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
     setTimeout(function () { d.showModal(); d.querySelector('[data-seasonal-close]').blur(); }, 1200);
   })();
