@@ -28,6 +28,23 @@ return [
         'resumesFull' => 'Sunday, January 17, 2027',
     ],
 
+    // Seasonal pop-up on the homepage. Each entry shows from 'start' through 'end'
+    // (Eastern time, both days included), then disappears on its own. Visitors who
+    // close it don't see it again. To add Easter etc., add another entry with a new
+    // 'id'; only the first one in season is shown.
+    'seasonalPopups' => [
+        [
+            'id' => 'christmas-eve-2026',
+            'start' => '2026-12-08',
+            'end' => '2026-12-25',
+            'image' => 'seasonal/christmas-eve-2026.jpg',
+            'alt' => 'Join us for Christmas Eve, 4pm and 6pm, December 24th, at The Abbey at Pawleys Island',
+            'caption' => 'Thursday, December 24 &middot; All&nbsp;are&nbsp;welcome',
+            'button' => 'Plan your visit',
+            'url' => '/contact',
+        ],
+    ],
+
     'contact' => [
         'address' => '46 Gathering Lane, Pawleys Island, SC 29585',
         'phone' => '843.314.0277',

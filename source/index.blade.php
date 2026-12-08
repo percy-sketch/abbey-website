@@ -68,4 +68,5 @@ title: Home
     ></iframe>
   </div>
 </section>
+@include('_partials.seasonal-popup')
 @endsection
