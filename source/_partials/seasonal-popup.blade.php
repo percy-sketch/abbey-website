@@ -14,9 +14,11 @@
     <button type="button" data-seasonal-close aria-label="Close"
       class="absolute top-3 right-3 w-9 h-9 rounded-full border-2 border-white text-white text-2xl leading-none pb-0.5 flex items-center justify-center bg-black/20 hover:bg-black/40 transition-colors">&times;</button>
   </div>
-  <div class="px-6 pt-4 pb-6 text-center">
+  <div class="px-6 py-4 text-center">
     <p id="seasonal-popup-caption" class="font-serif text-lg sm:text-xl text-abbey-midnight">{!! $popup['caption'] !!}</p>
-    <a href="{{ $page->baseUrl }}{{ ltrim($popup['url'], '/') }}" data-seasonal-go class="btn rounded-full mt-4 px-8">{{ $popup['button'] }}</a>
+    @if (!empty($popup['button']))
+      <a href="{{ $page->baseUrl }}{{ ltrim($popup['url'], '/') }}" data-seasonal-go class="btn rounded-full mt-4 px-8">{{ $popup['button'] }}</a>
+    @endif
   </div>
 </dialog>
 <script>
@@ -31,7 +33,8 @@
     var remember = function () { try { localStorage.setItem(key, 'closed'); } catch (e) {} };
     d.addEventListener('close', remember);
     d.querySelector('[data-seasonal-close]').addEventListener('click', function () { d.close(); });
-    d.querySelector('[data-seasonal-go]').addEventListener('click', remember);
+    var go = d.querySelector('[data-seasonal-go]');
+    if (go) go.addEventListener('click', remember);
     d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
     setTimeout(function () { d.showModal(); d.querySelector('[data-seasonal-close]').blur(); }, 1200);
   })();
