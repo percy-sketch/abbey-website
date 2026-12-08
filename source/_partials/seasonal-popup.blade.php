@@ -16,6 +16,9 @@
   </div>
   <div class="px-6 py-4 text-center">
     <p id="seasonal-popup-caption" class="font-serif text-lg sm:text-xl text-abbey-midnight">{!! $popup['caption'] !!}</p>
+    @if (!empty($popup['note']))
+      <p class="font-serif italic text-base sm:text-lg text-abbey-green mt-1">{!! $popup['note'] !!}</p>
+    @endif
     @if (!empty($popup['button']))
       <a href="{{ $page->baseUrl }}{{ ltrim($popup['url'], '/') }}" data-seasonal-go class="btn rounded-full mt-4 px-8">{{ $popup['button'] }}</a>
     @endif

@@ -40,6 +40,7 @@ return [
             'image' => 'seasonal/christmas-eve-2026.jpg',
             'alt' => 'Join us for Christmas Eve, 4pm and 6pm, December 24th, at The Abbey at Pawleys Island',
             'caption' => 'Thursday, December 24 &middot; All&nbsp;are&nbsp;welcome',
+            'note' => 'Childcare available at the 4pm Service only',
             // Optional: add 'button' => 'Text' and 'url' => '/page' to show a button.
         ],
     ],
