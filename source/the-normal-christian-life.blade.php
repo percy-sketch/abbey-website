@@ -95,21 +95,6 @@ noindex: true
     ],
   ];
 
-  // Self-assessment lines (from the handout). 'm' = which movement the line belongs to.
-  $assessment = [
-    ['Know that God is real', 'hear'],
-    ['Experience His love', 'know'],
-    ['Receive His forgiveness, and so forgive others', 'grow'],
-    ['Hear His voice and enjoy time with Him', 'hear'],
-    ['Behave like a son or daughter of God', 'know'],
-    ['Have confidence in what God is calling you to do', 'know'],
-    ['Worship Him for who He is', 'hear'],
-    ['Know your gifts and how to use them in the Body', 'know'],
-    ['Allow God to heal you in mind, body, and soul', 'grow'],
-    ['Be empowered by the Holy Spirit', 'grow'],
-    ['Participate in the good works He prepared for you', 'bless'],
-    ['Expect His reign on earth as in heaven', 'bless'],
-  ];
 
   $img = fn ($f) => $page->baseUrl . 'assets/images/normal-christian-life/' . $f;
   $href = fn ($u) => str_starts_with($u, 'http') ? $u : $page->baseUrl . ltrim($u, '/');
@@ -190,7 +175,7 @@ noindex: true
     </div>
 
     <div class="flex flex-wrap justify-center gap-3 mt-10">
-      <a href="#assessment" class="inline-block bg-abbey-green text-white font-sans text-sm px-6 py-3 rounded-full hover:opacity-90">Where am I? Take the self-assessment</a>
+      <a href="{{ $page->baseUrl }}the-normal-christian-life/self-assessment" class="inline-block bg-abbey-green text-white font-sans text-sm px-6 py-3 rounded-full hover:opacity-90">Where am I? Take the self-assessment</a>
       <a href="{{ $page->baseUrl }}assets/downloads/Normative-Christianity-Handout.pdf" target="_blank" rel="noopener"
          class="inline-block border border-abbey-green text-abbey-green font-sans text-sm px-6 py-3 rounded-full hover:bg-abbey-green hover:text-white">Download the handout (PDF)</a>
     </div>
@@ -288,79 +273,16 @@ noindex: true
     </div>
   </div>
 
-  {{-- ============================== SELF-ASSESSMENT ============================== --}}
-  <section id="assessment" class="scroll-mt-24 max-w-6xl mx-auto px-6 md:px-12 py-16">
-    <div class="max-w-3xl mx-auto text-center">
+  {{-- ============================== SELF-ASSESSMENT CTA ============================== --}}
+  <section class="max-w-6xl mx-auto px-6 md:px-12 pt-16">
+    <div class="rounded-2xl border border-abbey-parchment bg-abbey-parchment/25 p-8 md:p-12 text-center">
       <p class="font-sans text-xs uppercase tracking-[0.3em] text-abbey-green">Walking it out</p>
-      <h2 class="font-serif text-4xl md:text-5xl text-abbey-midnight mt-2">Where am I? A self-assessment</h2>
-      <p class="font-serif text-lg text-abbey-midnight/85 mt-4">
-        Choose a number for each line, with 10 being the highest. You may also invite someone who knows you well to rate you.
-        Don&rsquo;t focus on the total; notice where you are highest and where you are lowest.
+      <h2 class="font-serif text-4xl md:text-5xl text-abbey-midnight mt-2">Where am I in the rhythm?</h2>
+      <p class="font-serif text-lg text-abbey-midnight/85 mt-4 max-w-2xl mx-auto">
+        Twelve short questions show where you are strongest and where God may be inviting you to grow.
+        It takes about three minutes, and you can have your results emailed to you.
       </p>
-      <p class="font-sans text-xs text-abbey-sage mt-3">Your answers stay on your device. Nothing is saved or sent.</p>
-    </div>
-
-    <ol class="max-w-4xl mx-auto mt-10 divide-y divide-abbey-parchment border-y border-abbey-parchment" data-ncl-assessment>
-      @foreach ($assessment as $n => $line)
-        <li class="py-4 grid gap-3 md:grid-cols-[1fr_auto] md:items-center" data-movement="{{ $line[1] }}">
-          <div class="flex gap-3 items-baseline">
-            <span class="font-serif text-abbey-sage w-6 text-right shrink-0">{{ $n + 1 }}</span>
-            <span class="font-serif text-lg text-abbey-midnight">{{ $line[0] }}</span>
-            <span class="font-sans text-[10px] uppercase tracking-widest text-abbey-green border border-abbey-green/40 rounded-full px-2 py-0.5">{{ ucfirst($line[1]) }}</span>
-          </div>
-          <div class="flex flex-wrap gap-1 pl-9 md:pl-0" role="radiogroup" aria-label="{{ $line[0] }}">
-            @for ($v = 1; $v <= 10; $v++)
-              <button type="button" role="radio" aria-checked="false" data-value="{{ $v }}"
-                class="w-8 h-8 rounded-full border border-abbey-parchment font-sans text-sm text-abbey-midnight hover:border-abbey-green aria-checked:bg-abbey-green aria-checked:border-abbey-green aria-checked:text-white">{{ $v }}</button>
-            @endfor
-          </div>
-        </li>
-      @endforeach
-    </ol>
-
-    <div class="max-w-4xl mx-auto mt-8 hidden" data-ncl-results aria-live="polite">
-      <div class="grid gap-4 sm:grid-cols-4">
-        @foreach ($movements as $m)
-          <div class="rounded-xl border border-abbey-parchment p-4 text-center" data-result="{{ $m['key'] }}">
-            <img src="{{ $img($m['icon']) }}" alt="" class="w-10 h-auto mx-auto">
-            <p class="font-serif text-lg text-abbey-midnight mt-1">{{ $m['short'] }}</p>
-            <p class="font-sans text-2xl text-abbey-green" data-avg>&ndash;</p>
-          </div>
-        @endforeach
-      </div>
-      <p class="font-serif text-lg text-abbey-midnight text-center mt-6" data-summary></p>
-    </div>
-  </section>
-
-  {{-- ============================== REFLECT & RESPOND / LIFE TOGETHER ============================== --}}
-  <section class="border-t border-abbey-parchment bg-abbey-parchment/20">
-    <div class="max-w-6xl mx-auto px-6 md:px-12 py-14 grid gap-10 md:grid-cols-2">
-      <div>
-        <h2 class="font-serif text-3xl text-abbey-midnight">Reflect &amp; respond</h2>
-        <ol class="mt-5 space-y-3 font-serif text-lg text-abbey-midnight list-decimal pl-6">
-          <li>What is God saying to you through this exercise?</li>
-          <li>What might He want you to do with what you&rsquo;ve noticed?</li>
-          <li>Who can help you in this process?</li>
-          <li>What questions do you now have for God?</li>
-        </ol>
-        <p class="font-sans text-sm text-abbey-midnight/80 mt-6">
-          <strong>Take your next step.</strong> Bring your self-assessment to your small group or a member of the clergy,
-          and talk through where you are highest and lowest.
-        </p>
-      </div>
-      <div>
-        <h2 class="font-serif text-3xl text-abbey-midnight">For our life together</h2>
-        <p class="font-serif text-lg italic text-abbey-midnight/85 mt-5">Regularly take a personal and church-wide audit:</p>
-        <ol class="mt-3 space-y-3 font-serif text-lg text-abbey-midnight list-decimal pl-6">
-          <li>When and where are we living out these behaviors?</li>
-          <li>How can someone be trained, mentored, or helped when they need guidance?</li>
-          <li>What is missing? What do we tend to avoid? What needs shoring up?</li>
-        </ol>
-        <blockquote class="mt-6 border-l-4 border-abbey-sage pl-5">
-          <p class="font-serif text-lg italic text-abbey-midnight">&ldquo;The harvest is plentiful, but the laborers are few.&rdquo;</p>
-          <a href="{{ $esv('Luke 10:2') }}" target="_blank" rel="noopener" class="font-sans text-xs uppercase tracking-wide text-abbey-green hover:underline">Luke 10:2 (ESV)</a>
-        </blockquote>
-      </div>
+      <a href="{{ $page->baseUrl }}the-normal-christian-life/self-assessment" class="inline-block mt-7 bg-abbey-green text-white font-sans text-sm px-7 py-3 rounded-full hover:opacity-90">Take the self-assessment</a>
     </div>
   </section>
 
@@ -376,53 +298,4 @@ noindex: true
     </div>
   </div>
 
-  <script>
-    // Self-assessment: pick a number per line, then show each movement's average,
-    // the highest and the lowest. Runs only in the browser; nothing is stored or sent.
-    (function () {
-      var list = document.querySelector('[data-ncl-assessment]');
-      if (!list) return;
-      var results = document.querySelector('[data-ncl-results]');
-      var names = { hear: 'Hear God’s Voice', know: 'Know Who We Are', bless: 'Bless Others', grow: 'Grow in Faith' };
-
-      list.addEventListener('click', function (e) {
-        var btn = e.target.closest('button[data-value]');
-        if (!btn) return;
-        btn.parentElement.querySelectorAll('button').forEach(function (b) {
-          b.setAttribute('aria-checked', b === btn ? 'true' : 'false');
-        });
-        btn.closest('li').dataset.score = btn.dataset.value;
-        update();
-      });
-
-      function update() {
-        var sums = {}, counts = {};
-        list.querySelectorAll('li[data-score]').forEach(function (li) {
-          var m = li.dataset.movement;
-          sums[m] = (sums[m] || 0) + Number(li.dataset.score);
-          counts[m] = (counts[m] || 0) + 1;
-        });
-        var avgs = Object.keys(sums).map(function (m) { return [m, sums[m] / counts[m]]; });
-        if (!avgs.length) return;
-        results.classList.remove('hidden');
-        Object.keys(names).forEach(function (m) {
-          var card = results.querySelector('[data-result="' + m + '"]');
-          var a = avgs.find(function (x) { return x[0] === m; });
-          card.querySelector('[data-avg]').textContent = a ? a[1].toFixed(1) : '–';
-          card.classList.remove('border-abbey-green', 'bg-abbey-green/5', 'border-abbey-gold', 'bg-abbey-gold/10');
-        });
-        var answered = list.querySelectorAll('li[data-score]').length;
-        var total = list.querySelectorAll('li').length;
-        var summary = results.querySelector('[data-summary]');
-        if (avgs.length < 2) { summary.textContent = 'Keep going: ' + answered + ' of ' + total + ' answered.'; return; }
-        avgs.sort(function (a, b) { return b[1] - a[1]; });
-        var hi = avgs[0][0], lo = avgs[avgs.length - 1][0];
-        results.querySelector('[data-result="' + hi + '"]').classList.add('border-abbey-green', 'bg-abbey-green/5');
-        if (lo !== hi) results.querySelector('[data-result="' + lo + '"]').classList.add('border-abbey-gold', 'bg-abbey-gold/10');
-        summary.innerHTML = (answered < total ? '<span class="block font-sans text-xs text-abbey-sage mb-1">' + answered + ' of ' + total + ' answered</span>' : '') +
-          'Strongest right now: <a class="text-abbey-green underline" href="#' + hi + '">' + names[hi] + '</a>. ' +
-          (lo !== hi ? 'Where God may be inviting you to grow: <a class="text-abbey-green underline" href="#' + lo + '">' + names[lo] + '</a>.' : '');
-      }
-    })();
-  </script>
 @endsection
