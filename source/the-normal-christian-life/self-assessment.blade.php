@@ -88,7 +88,7 @@ noindex: true
       <form class="hidden mt-10 rounded-2xl bg-abbey-parchment/25 border border-abbey-parchment p-6 md:p-8" data-ncl-send novalidate>
         <h3 class="font-serif text-2xl text-abbey-midnight">Email my results</h3>
         <p class="font-sans text-sm text-abbey-midnight/80 mt-1">
-          We&rsquo;ll send your results to you and to The Abbey&rsquo;s clergy, and keep them on file. If you take this again later
+          We&rsquo;ll email your results to you and keep them on file. If you take this again later
           with the same email, your next results will show how you&rsquo;ve changed.
         </p>
         <div class="grid gap-4 sm:grid-cols-3 mt-5">

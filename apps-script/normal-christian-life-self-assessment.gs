@@ -3,7 +3,7 @@
  *
  * Saves each submission from theabbeypawleysisland.com/the-normal-christian-life/self-assessment
  * to the "Normal Christian Life Self-Assessment – Responses" Google Sheet, then emails
- * the results to the person who took it and to The Abbey.
+ * the results to the person who took it.
  *
  * Setup (one time): Extensions > Apps Script in the Responses sheet, paste this in,
  * Deploy > New deployment > Web app, Execute as: Me, Who has access: Anyone.
@@ -12,7 +12,7 @@
 
 const SHEET_ID = '1tw4plZD2UhGr1p9yu1vUXD8yWvo8U3fHLx2u13Hi2wc';
 const SHEET_NAME = 'Responses';
-const ABBEY_EMAIL = 'percy@theabbeypawleysisland.com';   // who at The Abbey receives a copy
+const ABBEY_EMAIL = 'percy@theabbeypawleysisland.com';   // replies to the results email go here
 const PAGE_URL = 'https://www.theabbeypawleysisland.com/the-normal-christian-life';
 
 const LINES = [
@@ -83,12 +83,6 @@ function doPost(e) {
       subject: 'Your Normal Christian Life self-assessment', htmlBody: html,
     });
   }
-  MailApp.sendEmail({
-    to: ABBEY_EMAIL, replyTo: validEmail ? email : ABBEY_EMAIL, name: 'Abbey website',
-    subject: 'Self-assessment: ' + first + ' ' + last,
-    htmlBody: '<p style="font-family:Garamond,Georgia,serif">' + esc(first + ' ' + last) +
-      (validEmail ? ' (' + esc(email) + ')' : ' (no email given)') + ' completed the self-assessment.</p>' + html,
-  });
   return reply({ ok: true });
 }
 
