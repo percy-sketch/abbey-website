@@ -10,7 +10,7 @@ description: The Normal Christian Life self-assessment. Twelve questions that sh
   // Google Apps Script web app that saves results to the
   // "Normal Christian Life Self-Assessment – Responses" sheet and emails them.
   // Leave empty and the email form stays hidden (results still show on the page).
-  $endpoint = '';
+  $endpoint = 'https://script.google.com/macros/s/AKfycbyL3GSDhT-XSc5F5pan9ILsY_AfVh2sdruiDpDf8wK4fMl0DBfSVivvGW6SpX6Z1Ues/exec';
 
   $movements = [
     'hear'  => ['name' => 'Hear God’s Voice', 'short' => 'Hear',  'icon' => 'hear-dove.png'],
