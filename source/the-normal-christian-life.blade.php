@@ -55,8 +55,6 @@ noindex: true
         ['type' => 'link', 'title' => 'Knowing Your Place in the Body', 'url' => '/knowing-your-place/',
          'blurb' => 'Discover your personality, your Spiritual Lens (Romans 12) and your Spiritual Location (Ephesians 4), and see where you fit in the Body of Christ. Take the online assessment and get your results right away.',
          'cta' => 'Take the assessment'],
-        ['type' => 'video', 'title' => '(Re)Storied: An Overview', 'youtube' => 'DSaf_sv6ypk',
-         'blurb' => 'How God shapes us through the story of our lives.'],
       ],
     ],
     [
