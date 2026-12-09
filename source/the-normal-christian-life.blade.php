@@ -3,7 +3,6 @@ extends: _layouts.master
 section: content
 title: The Normal Christian Life
 description: Normative Christianity — the rhythm of a faithful Christian life. Hear God's voice, know who we are, bless others, grow in faith.
-noindex: true
 ---
 
 @section('content')

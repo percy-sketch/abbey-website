@@ -3,14 +3,13 @@ extends: _layouts.master
 section: content
 title: Where Am I? A Self-Assessment
 description: The Normal Christian Life self-assessment. Twelve questions that show where you are strongest and where God may be inviting you to grow.
-noindex: true
 ---
 
 @section('content')
 @php
   // Google Apps Script web app that saves results to the
   // "Normal Christian Life Self-Assessment – Responses" sheet and emails them.
-  // Leave empty and the page runs in preview mode (nothing is sent).
+  // Leave empty and the email form stays hidden (results still show on the page).
   $endpoint = '';
 
   $movements = [
@@ -200,7 +199,7 @@ noindex: true
         }
 
         if (answered === s.length) {
-          form.classList.remove('hidden');
+          if (ENDPOINT) form.classList.remove('hidden');   // the email form appears once sending is switched on
           // Keep today's result on this device for next time (one per day).
           history = history.filter(function (r) { return r.date !== today; });
           history.push({ date: today, scores: s, avg: avg });
