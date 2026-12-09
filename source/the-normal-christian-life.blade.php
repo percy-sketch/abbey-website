@@ -53,6 +53,7 @@ noindex: true
       'verse' => 'See what kind of love the Father has given to us, that we should be called children of God; and so we are.', 'ref' => '1 John 3:1',
       'resources' => [
         ['type' => 'link', 'title' => 'Knowing Your Place in the Body', 'url' => '/knowing-your-place/',
+         'youtube' => 'J4lyMYf3DQ4', 'videoTitle' => 'Building the Body',
          'blurb' => 'Discover your personality, your Spiritual Lens (Romans 12) and your Spiritual Location (Ephesians 4), and see where you fit in the Body of Christ. Take the online assessment and get your results right away.',
          'cta' => 'Take the assessment'],
       ],
@@ -230,11 +231,21 @@ noindex: true
                   </div>
                 </div>
               @else
-                <a href="{{ $href($res['url']) }}" class="group block bg-abbey-midnight text-white rounded-2xl shadow-md p-8 hover:shadow-lg transition">
-                  <h3 class="font-serif text-3xl !text-white">{{ $res['title'] }}</h3>
-                  <p class="font-sans text-sm text-white/85 mt-3 leading-relaxed">{{ $res['blurb'] }}</p>
-                  <span class="inline-block mt-6 bg-white text-abbey-midnight font-sans text-sm px-5 py-2.5 rounded-full group-hover:bg-abbey-parchment">{{ $res['cta'] ?? 'Open' }} &rarr;</span>
-                </a>
+                {{-- Link card. With a 'youtube' ID it shows that video on top, and the button sits under it. --}}
+                <div class="bg-abbey-midnight text-white rounded-2xl shadow-md overflow-hidden">
+                  @if (!empty($res['youtube']))
+                    <div class="aspect-video bg-black">
+                      <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/{{ $res['youtube'] }}?rel=0"
+                        title="{{ $res['videoTitle'] ?? $res['title'] }}" loading="lazy" frameborder="0"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                  @endif
+                  <div class="p-8">
+                    <h3 class="font-serif text-3xl !text-white">{{ $res['title'] }}</h3>
+                    <p class="font-sans text-sm text-white/85 mt-3 leading-relaxed">{{ $res['blurb'] }}</p>
+                    <a href="{{ $href($res['url']) }}" class="inline-block mt-6 bg-white text-abbey-midnight font-sans text-sm px-5 py-2.5 rounded-full hover:bg-abbey-parchment">{{ $res['cta'] ?? 'Open' }} &rarr;</a>
+                  </div>
+                </div>
               @endif
             @else
               @php $url = $res['type'] === 'video' ? 'https://www.youtube.com/watch?v=' . $res['youtube'] : $href($res['url']); @endphp
