@@ -80,6 +80,9 @@ description: The Abbey Map — pathways, not programs. Find where you are and wh
         Where are you <span class="underline decoration-abbey-green decoration-2 underline-offset-4">now</span>?
         Where are you <span class="underline decoration-abbey-green decoration-2 underline-offset-4">going</span>?
       </p>
+      <p class="mt-6">
+        <a href="#map-video" class="font-sans text-sm text-abbey-green hover:underline"><span aria-hidden="true">&#9654;&#xFE0E;</span> Watch the two-minute tour</a>
+      </p>
     </div>
   </div>
 
@@ -100,6 +103,17 @@ description: The Abbey Map — pathways, not programs. Find where you are and wh
         Find the place that sounds most like you, read the questions people there are asking,
         and pick one next step.
       </p>
+    </div>
+
+    {{-- Narrated tour of the map. To swap the video, change the YouTube ID in the src. --}}
+    <div id="map-video" class="max-w-4xl mx-auto mt-12 scroll-mt-32">
+      <div class="aspect-video shadow-lg rounded-2xl overflow-hidden bg-abbey-midnight">
+        <iframe class="w-full h-full"
+          src="https://www.youtube-nocookie.com/embed/ij_Wwyl2KIY?rel=0"
+          title="The Abbey Map, narrated" loading="lazy" frameborder="0"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p class="font-sans text-xs uppercase tracking-wide text-abbey-sage text-center mt-3">Watch: The Abbey Map in two minutes</p>
     </div>
 
     {{-- Journey line: T → S → E → J. Buttons switch the panel below (all panels show without JavaScript). --}}
