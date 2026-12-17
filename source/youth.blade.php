@@ -113,6 +113,27 @@ description: Yabbey is The Abbey's ministry for middle and high school students.
             <p class="font-sans text-base leading-relaxed text-abbey-midnight/80 mt-2">{{ $text }}</p>
           </div>
         @endforeach
+
+        {{-- Confirmation, with a short explainer video beside it. To swap the video, change the YouTube ID in the src. --}}
+        <div class="bg-white border border-abbey-parchment rounded-xl p-6 shadow-sm">
+          <h3 class="font-serif text-2xl text-abbey-midnight">Confirmation</h3>
+          <p class="font-sans text-base leading-relaxed text-abbey-midnight/80 mt-2">
+            Confirmation is the moment when a student, baptized as a child or as a new believer, stands before the church and
+            makes the promises of faith their own. The bishop lays hands on them and prays for the strengthening of the Holy Spirit.
+          </p>
+          <p class="font-sans text-base leading-relaxed text-abbey-midnight/80 mt-3">
+            We plan to offer Confirmation in <strong class="font-semibold text-abbey-green">Spring 2028</strong>.
+          </p>
+        </div>
+        <div class="flex flex-col justify-center">
+          <div class="aspect-video shadow-sm rounded-xl overflow-hidden bg-abbey-midnight">
+            <iframe class="w-full h-full"
+              src="https://www.youtube-nocookie.com/embed/secLoe0X9dw?rel=0"
+              title="What is Confirmation?" loading="lazy" frameborder="0"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <p class="font-sans text-xs uppercase tracking-wide text-abbey-sage text-center mt-3">Watch: What is Confirmation?</p>
+        </div>
       </div>
     </section>
 
