@@ -17,9 +17,9 @@ centered: true
     mystery of marriage.
   </p>
   <p>
-    As with all our ministries, The Abbey provides oversight for every wedding that takes place in our
-    church. Reach out for more information or to ask
-    about using our space for a wedding or event.
+    As with all our ministries, The Abbey provides oversight for all events that take place in our
+    church. Reach out for more information about using our church for a wedding, memorial service or
+    event.
   </p>
 </div>
 @endsection
